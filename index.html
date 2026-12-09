@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎅 サンタさんはいまここ！｜クリスマス・トラッカー</title>
+<meta name="description" content="サンタさんが今どこにいるか、世界地図で見られるクリスマス・トラッカー。配ったプレゼントの数、ソリの重さ、次の町までのカウントダウンも全部見られます。">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎅 サンタさんはいまここ！ 🎄</h1>
+  <div id="phase-banner">🦌 準備中…</div>
+</header>
+
+<section id="hud">
+  <div class="card"><div class="label">🕛 世界の時刻（UTC）</div><div class="value" id="utc-clock">--</div><div class="sub" id="local-clock">--</div></div>
+  <div class="card"><div class="label">🎁 配ったプレゼント</div><div class="value" id="delivered">0 人</div><div class="sub" id="remaining">--</div></div>
+  <div class="card"><div class="label">🛷 ソリの重さ</div><div class="value" id="weight">--</div><div class="sub" id="loaded-line">--</div></div>
+  <div class="card"><div class="label">🧺 プレゼント袋の直径</div><div class="value" id="bag">--</div><div class="sub">球の形をした袋だよ</div></div>
+  <div class="card"><div class="label">📏 移動距離</div><div class="value" id="distance">0 km</div><div class="sub" id="speed">速度 -- km/s</div></div>
+  <div class="card"><div class="label">📍 いまの場所・次の町</div><div class="value small" id="route-line">--</div><div class="sub" id="next-line">--</div></div>
+  <div class="card wide"><div class="label">⏰ 配り始めるまで</div><div class="value mono" id="cd-start">---日--時間--分--秒</div></div>
+  <div class="card wide"><div class="label">🏁 配り終わるまで</div><div class="value mono" id="cd-end">---日--時間--分--秒</div></div>
+</section>
+
+<div id="map"></div>
+
+<section id="panel">
+  <button id="geo-btn">📍 わたしの町にはいつ来る？</button>
+  <div id="geo-result">ボタンを押すと、いちばん近い町にサンタさんが来る時刻が分かります 🎄</div>
+  <div id="visited-line">🌍 訪れた町：0 / 281</div>
+</section>
+
+<footer>
+  <p>🎅 サンタさんのお家はフィンランドのロヴァニエミです。地図は OpenStreetMap、昼と夜の境目は Leaflet.Terminator で描いています。</p>
+  <p>Merry Christmas! 🎄🎁🦌</p>
+</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/leaflet-terminator.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
